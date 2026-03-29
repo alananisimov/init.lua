@@ -5,16 +5,19 @@ return {
 		require("conform").setup({
 			format_on_save = {
 				timeout_ms = 5000,
-                lsp_format = "fallback",
+        lsp_format = "fallback",
 			},
 			formatters_by_ft = {
 				c = { "clang-format" },
 				cpp = { "clang-format" },
 				lua = { "stylua" },
-				go = { "gofmt" },
-				javascript = { "prettier" },
-				typescript = { "prettier" },
-				elixir = { "mix" },
+        go = { "goimports", "gofmt" },
+        elixir = { "mix" },
+        typst = { "prettypst" },
+        javascript = { "eslint_d", "prettier" },
+        typescript = { "eslint_d", "prettier" },
+        javascriptreact = { "eslint_d", "prettier" },
+        typescriptreact = { "eslint_d", "prettier" },
 			},
 			formatters = {
 				["clang-format"] = {

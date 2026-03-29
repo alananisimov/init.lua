@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+
+version="v0.10.2"
+if [ ! -z $NVIM_VERSION ]; then
+    version="$NVIM_VERSION"
+fi
+
+echo "version: \"$version\""
+
+# neovim btw
+if [ ! -d $HOME/neovim ]; then
+    git clone https://github.com/neovim/neovim.git $HOME/Personal/Apps/neovim
+fi
+
+sudo apt -y install cmake gettext lua5.1 liblua5.1-0-dev
+
+git -C ~/Personal/Apps/neovim fetch --all
+git -C ~/Personal/Apps/neovim checkout $version
+
+make -C ~/Personal/Apps/neovim clean
+make -C ~/Personal/Apps/neovim CMAKE_BUILD_TYPE=RelWithDebInfo
+sudo make -C ~/Personal/Apps/neovim install
+
+git clone https://github.com/ThePrimeagen/harpoon.git $HOME/Personal/Apps/harpoon
+cd $HOME/Personal/Apps/harpoon
+git fetch
+git checkout harpoon2
+
+git clone https://github.com/ThePrimeagen/vim-apm.git $HOME/Personal/Apps/vim-apm
+git clone https://github.com/ThePrimeagen/vim-with-me.git $HOME/Personal/Apps/vim-with-me
+git clone https://github.com/ThePrimeagen/vim-arcade.git $HOME/Personal/Apps/vim-arcade
+git clone https://github.com/ThePrimeagen/caleb.git $HOME/Personal/Apps/caleb
+git clone https://github.com/nvim-lua/plenary.nvim.git $HOME/Personal/Apps/plenary
+
+wget https://luarocks.org/releases/luarocks-3.11.1.tar.gz
+tar zxpf luarocks-3.11.1.tar.gz
+cd luarocks-3.11.1
+./configure && make && sudo make install
+sudo luarocks install luacheck
